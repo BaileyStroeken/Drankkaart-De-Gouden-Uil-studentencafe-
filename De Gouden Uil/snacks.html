@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Ontdek de snackkaart van Studentencafé — Café de Campus en bestel jouw favoriete snack." data-i18n-content="page.snacksDescription">
+    <meta name="theme-color" content="#0b172a">
+    <title>Onze Snackkaart — Studentencafé</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="i18n.js" defer></script>
+    <script src="account.js" defer></script>
+    <script src="cart.js" defer></script>
+    <script src="snacks-data.js" defer></script>
+    <script src="script.js" defer></script>
+</head>
+<body data-page-title="page.snacksTitle">
+<header class="site-header">
+    <a class="brand" href="index.html" aria-label="Studentencafé — startpagina" data-i18n-aria-label="brand.home">
+        <img class="brand-logo" src="logo-studentencafe-uil.png" alt="Goudkleurig uilenlogo van De Gouden Uil" data-i18n-alt="brand.logoAlt">
+    </a>
+    <nav class="site-nav" aria-label="Hoofdnavigatie" data-i18n-aria-label="nav.main">
+        <a href="index.html" data-i18n="nav.about">Over ons</a>
+        <a href="dranken.html" data-i18n="nav.drinks">Dranken</a>
+        <a class="active" href="snacks.html" aria-current="page" data-i18n="nav.snacks">Snacks</a>
+    </nav>
+    <div class="header-actions">
+    <div class="language-switch" role="group" aria-label="Taal kiezen" data-i18n-aria-label="language.label">
+        <button type="button" data-language="nl" aria-pressed="true">NL</button>
+        <button type="button" data-language="en" aria-pressed="false">EN</button>
+    </div>
+    <button class="cart-button" id="open-cart" type="button" aria-label="Open je bestelling" data-i18n-aria-label="nav.cartLabel">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 10.1a2 2 0 0 0 2 1.6h8.5a2 2 0 0 0 1.9-1.4L21 8H6M10 20a1 1 0 1 0 0-2 1 1 0 0 0 0 2Zm8 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z"/></svg>
+        <span data-i18n="nav.cart">Mijn bestelling</span>
+        <span class="cart-count" id="cart-count">0</span>
+    </button>
+    <button class="account-button" id="open-account" type="button" aria-label="Inloggen" data-i18n-aria-label="account.open">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg>
+        <span data-account-label data-i18n="account.login">Inloggen</span>
+    </button>
+    </div>
+</header>
+
+<main>
+    <section class="hero">
+        <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span><span data-i18n="menu.snacksEyebrow">Studentencafé · Café de Campus</span></p>
+        <h1><span data-i18n="menu.snacksTitle">Onze Snackkaart</span></h1>
+        <p class="hero-description" data-i18n="menu.snacksDescription">Zin in iets lekkers? Ontdek onze chips en favoriete chocoladesnacks. Kies je snack en bestel eenvoudig.</p>
+    </section>
+
+    <section class="menu-section" id="snacks">
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow eyebrow-dark" data-i18n="menu.snacksSectionEyebrow">Voor ieder snackmoment</p>
+                <h2 data-i18n="menu.snacksSectionTitle">De snackkaart</h2>
+            </div>
+            <p class="menu-note"><span class="gold-dot"></span> <span data-i18n="menu.snacksNote">Lekker voor tussendoor</span></p>
+        </div>
+
+        <div class="toolbar">
+            <div class="filters" role="group" aria-label="Filter snacks op categorie" data-i18n-aria-label="menu.filterSnacks">
+                <button class="filter-button active" type="button" data-filter="all" aria-pressed="true"><span data-i18n="menu.allSnacks">Alle snacks</span> <span class="filter-count" data-count="all">10</span></button>
+                <button class="filter-button" type="button" data-filter="chips" aria-pressed="false"><span data-i18n="menu.chips">Chips</span> <span class="filter-count" data-count="chips">4</span></button>
+                <button class="filter-button" type="button" data-filter="zoet" aria-pressed="false"><span data-i18n="menu.chocolate">Chocolade</span> <span class="filter-count" data-count="zoet">6</span></button>
+            </div>
+            <div class="menu-controls">
+                <label class="search-box">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>
+                    <span class="visually-hidden" data-i18n="menu.searchSnack">Zoek een snack</span>
+                    <input id="search-input" type="search" placeholder="Zoek een snack..." data-i18n-placeholder="menu.searchSnackPlaceholder" autocomplete="off">
+                </label>
+                <label class="sort-box">
+                    <span class="visually-hidden" data-i18n="menu.sortSnacks">Sorteer snacks</span>
+                    <select id="sort-select">
+                        <option value="popular" data-i18n="menu.popularity">Populariteit</option>
+                        <option value="price-asc" data-i18n="menu.priceLow">Prijs: laag naar hoog</option>
+                        <option value="price-desc" data-i18n="menu.priceHigh">Prijs: hoog naar laag</option>
+                        <option value="name" data-i18n="menu.nameSort">Naam: A tot Z</option>
+                    </select>
+                </label>
+            </div>
+        </div>
+
+        <p class="results-label" id="results-label" aria-live="polite">10 snacks</p>
+        <div class="drink-grid" id="drink-grid"></div>
+        <div class="empty-state" id="empty-state" hidden>
+            <span aria-hidden="true">⌕</span>
+            <h3 data-i18n="menu.noSnacks">Geen snacks gevonden</h3>
+            <p data-i18n="menu.adjustSearch">Pas je zoekopdracht of filter aan.</p>
+        </div>
+    </section>
+
+    <section class="serving-note">
+        <span class="serving-icon" aria-hidden="true">✦</span>
+        <p><strong data-i18n="menu.snacksNoteTitle">Iets lekkers voor erbij.</strong> <span data-i18n="menu.snacksNoteDescription">Heb je een vraag over een snack? Spreek ons gerust aan.</span></p>
+    </section>
+</main>
+
+<footer class="site-footer">
+    <a class="brand footer-brand" href="index.html"><img class="brand-logo" src="logo-studentencafe-uil.png" alt="Goudkleurig uilenlogo van De Gouden Uil" data-i18n-alt="brand.logoAlt"></a>
+    <p data-i18n="footer">Studentencafé · Bestellen &amp; ontmoeten</p>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<dialog class="order-dialog" id="order-dialog" aria-labelledby="order-title">
+    <form method="dialog" class="dialog-close-form"><button class="icon-close" aria-label="Sluiten" data-i18n-aria-label="cart.close" value="cancel">×</button></form>
+    <p class="eyebrow eyebrow-dark" data-i18n="order.goodChoice">Een goede keuze</p>
+    <h2 id="order-title" data-i18n="order.snackTitle">Bestel je snack</h2>
+    <p class="dialog-product" id="dialog-product"></p>
+    <label class="quantity-label" for="quantity-select" data-i18n="order.quantity">Hoeveel wil je er bestellen?</label>
+    <select id="quantity-select" class="quantity-select"></select>
+    <p class="quantity-hint" id="quantity-hint">Gewoon bestellen voor 1 snack.</p>
+    <button class="primary-button" id="add-to-cart" type="button"><span data-i18n="order.add">Toevoegen aan bestelling</span> <span aria-hidden="true">→</span></button>
+</dialog>
+
+<dialog class="cart-dialog" id="cart-dialog" aria-labelledby="cart-title">
+    <form method="dialog" class="dialog-close-form"><button class="icon-close" aria-label="Sluiten" data-i18n-aria-label="cart.close" value="cancel">×</button></form>
+    <p class="eyebrow eyebrow-dark" data-i18n="cart.selection">Jouw selectie</p>
+    <h2 id="cart-title" data-i18n="cart.title">Mijn bestelling</h2>
+    <div class="cart-items" id="cart-items"></div>
+    <div class="cart-total"><span data-i18n="cart.total">Totaal</span><strong id="cart-total">€0,00</strong></div>
+    <button class="primary-button" id="confirm-order" type="button"><span data-i18n="cart.confirm">Bestelling bevestigen</span> <span aria-hidden="true">→</span></button>
+    <button class="text-button" id="continue-shopping" type="button" data-i18n="cart.continue">Verder rondkijken</button>
+</dialog>
+
+<dialog class="account-dialog" id="account-dialog" aria-labelledby="account-title">
+    <form method="dialog" class="dialog-close-form"><button class="icon-close" aria-label="Sluiten" data-i18n-aria-label="cart.close" value="cancel">×</button></form>
+    <p class="eyebrow eyebrow-dark" data-i18n="account.eyebrow">Jouw account</p>
+    <h2 id="account-title" data-i18n="account.title">Account &amp; instellingen</h2>
+    <div class="account-tabs" role="tablist" aria-label="Accountmenu" data-i18n-aria-label="account.tabsLabel">
+        <button class="account-tab active" id="account-tab-login" type="button" role="tab" aria-selected="true" aria-controls="account-panel-login" data-account-tab="login" data-i18n="account.login">Inloggen</button>
+        <button class="account-tab" id="account-tab-settings" type="button" role="tab" aria-selected="false" aria-controls="account-panel-settings" data-account-tab="settings" data-i18n="account.settings">Instellingen</button>
+    </div>
+    <section class="account-panel" id="account-panel-login" role="tabpanel" aria-labelledby="account-tab-login">
+        <form id="account-login-form">
+            <label class="quantity-label" for="account-email" data-i18n="account.email">E-mailadres</label>
+            <input class="account-input" id="account-email" name="email" type="email" autocomplete="email" required>
+            <label class="quantity-label" for="account-password" data-i18n="account.password">Wachtwoord</label>
+            <input class="account-input" id="account-password" name="password" type="password" autocomplete="current-password" required>
+            <button class="primary-button account-submit" type="submit" data-i18n="account.submit">Inloggen</button>
+        </form>
+        <div class="account-profile" id="account-profile" hidden>
+            <p class="account-status" id="account-status"></p>
+            <button class="text-button" id="account-logout" type="button" data-i18n="account.logout">Uitloggen</button>
+        </div>
+    </section>
+    <section class="account-panel" id="account-panel-settings" role="tabpanel" aria-labelledby="account-tab-settings" hidden>
+        <div class="setting-row">
+            <label for="setting-contrast" data-i18n="settings.contrast">Kleurweergave</label>
+            <select class="quantity-select" id="setting-contrast" data-setting="contrast">
+                <option value="standard" data-i18n="settings.standard">Nachtblauw</option>
+                <option value="high" data-i18n="settings.highContrast">Hoog contrast</option>
+            </select>
+        </div>
+        <label class="setting-toggle"><span data-i18n="settings.largeText">Grotere tekst</span><input type="checkbox" data-setting="largeText"></label>
+        <label class="setting-toggle"><span data-i18n="settings.reduceMotion">Minder animaties</span><input type="checkbox" data-setting="reduceMotion"></label>
+        <div class="setting-row">
+            <span data-i18n="settings.language">Taal</span>
+            <div class="language-switch" role="group" aria-label="Taal kiezen" data-i18n-aria-label="language.label">
+                <button type="button" data-language="nl" aria-pressed="true">NL</button>
+                <button type="button" data-language="en" aria-pressed="false">EN</button>
+            </div>
+        </div>
+    </section>
+</dialog>
+</body>
+</html>

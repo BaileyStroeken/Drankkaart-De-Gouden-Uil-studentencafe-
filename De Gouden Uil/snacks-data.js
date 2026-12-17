@@ -1,0 +1,20 @@
+window.menuConfig = {
+    items: [
+        { id: "chips-naturel", name: "Chips naturel", category: "chips", categoryLabel: "Chips", volume: "Zakje · 40 g", price: 1.20, available: true, popularity: 9, description: "Knapperige aardappelchips met een snufje zout. Een echte klassieker.", image: "https://images.unsplash.com/photo-1528751014936-863e6e7a319c?auto=format&fit=crop&w=800&q=80", alt: "Kom met knapperige aardappelchips" },
+        { id: "chips-paprika", name: "Chips paprika", category: "chips", categoryLabel: "Chips", volume: "Zakje · 40 g", price: 1.20, available: true, popularity: 10, description: "Goudgele chips met een hartige paprikasmaak.", image: "https://images.unsplash.com/photo-1641693148759-843d17ceac24?auto=format&fit=crop&w=800&q=80", alt: "Zakje aardappelchips" },
+        { id: "doritos-nacho", name: "Nachochips", category: "chips", categoryLabel: "Chips", volume: "Zakje · 44 g", price: 1.50, available: true, popularity: 8, description: "Knapperige maïschips met een kruidige kaassmaak.", image: "https://images.unsplash.com/photo-1612773843298-44dcdd45d865?auto=format&fit=crop&w=800&q=80", alt: "Nachochips op een bord met drankjes" },
+        { id: "pringles-original", name: "Chips original", category: "chips", categoryLabel: "Chips", volume: "Koker · 40 g", price: 1.60, available: true, popularity: 7, description: "Dunne, krokante chips in een handig meeneemkokertje.", image: "https://images.unsplash.com/photo-1702097034630-88a759b9923f?auto=format&fit=crop&w=800&q=80", alt: "Koker Pringles-chips naast een andere chipskoker" },
+        { id: "mms-peanut", name: "M&M's Peanut", category: "zoet", categoryLabel: "Chocolade", volume: "Zakje · 45 g", price: 1.80, available: true, popularity: 10, description: "Pinda's met melkchocolade en een kleurrijk, krokant suikerlaagje.", image: "https://images.unsplash.com/photo-1534705867302-2a41394d2a3b?auto=format&fit=crop&w=800&q=80", alt: "Kleurrijke M&M's chocoladesnoepjes" },
+        { id: "mms-choco", name: "M&M's Choco", category: "zoet", categoryLabel: "Chocolade", volume: "Zakje · 45 g", price: 1.80, available: true, popularity: 9, description: "Kleine chocoladeparels met een knapperig, kleurrijk suikerlaagje.", image: "https://images.unsplash.com/photo-1622873904690-76c655368668?auto=format&fit=crop&w=800&q=80", alt: "Kleurrijke M&M's chocoladesnoepjes" },
+        { id: "snickers", name: "Snickers", category: "zoet", categoryLabel: "Chocolade", volume: "Reep · 50 g", price: 1.60, available: true, popularity: 9, description: "Een stevige chocoladereep met pinda, karamel en nougat.", image: "https://images.unsplash.com/photo-1753544997602-5488279b2a4d?auto=format&fit=crop&w=800&q=80", alt: "Snickersreep met chocolade, karamel en pinda" },
+        { id: "twix", name: "Twix", category: "zoet", categoryLabel: "Chocolade", volume: "2 koekrepen · 50 g", price: 1.60, available: true, popularity: 8, description: "Krokante koek met zachte karamel, omhuld met melkchocolade.", image: "https://images.unsplash.com/photo-1529077246295-f6c7172c8165?auto=format&fit=crop&w=800&q=80", alt: "Twix-reep met koek, karamel en melkchocolade" },
+        { id: "kitkat", name: "KitKat", category: "zoet", categoryLabel: "Chocolade", volume: "Reep · 41 g", price: 1.50, available: true, popularity: 8, description: "Luchtige wafeltjes met een laagje romige melkchocolade.", image: "https://images.unsplash.com/photo-1750085037153-1e62f0730bef?auto=format&fit=crop&w=800&q=80", alt: "KitKat-reep met krokante wafelvulling" },
+        { id: "oreo", name: "Oreo", category: "zoet", categoryLabel: "Chocolade", volume: "Zakje · 44 g", price: 1.50, available: true, popularity: 8, description: "Knapperige chocoladekoekjes met een zachte vanillevulling.", image: "https://images.unsplash.com/photo-1672753261221-608b9d15d597?auto=format&fit=crop&w=800&q=80", alt: "Chocolade sandwichkoekjes met romige vanillevulling" }
+    ],
+    categoryNames: { chips: "Chips", zoet: "Chocolade" },
+    singular: "snack",
+    plural: "snacks",
+    noun: "snack",
+    nounPlural: "snacks",
+    cartLabel: "Snack"
+};

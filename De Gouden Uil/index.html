@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Ontdek Studentencafé — Café de Campus, bekijk de openingsuren en vind praktische informatie voor je bezoek." data-i18n-content="page.aboutDescription">
+    <meta name="theme-color" content="#0b172a">
+    <title>Over ons — Studentencafé</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="i18n.js" defer></script>
+    <script src="events.js" defer></script>
+    <script src="account.js" defer></script>
+    <script src="cart.js" defer></script>
+</head>
+<body data-page-title="page.aboutTitle">
+<header class="site-header">
+    <a class="brand" href="index.html" aria-label="Studentencafé — startpagina" data-i18n-aria-label="brand.home">
+        <img class="brand-logo" src="logo-studentencafe-uil.png" alt="Goudkleurig uilenlogo van De Gouden Uil" data-i18n-alt="brand.logoAlt">
+    </a>
+    <nav class="site-nav" aria-label="Hoofdnavigatie" data-i18n-aria-label="nav.main">
+        <a class="active" href="index.html" aria-current="page" data-i18n="nav.about">Over ons</a>
+        <a href="dranken.html" data-i18n="nav.drinks">Dranken</a>
+        <a href="snacks.html" data-i18n="nav.snacks">Snacks</a>
+    </nav>
+    <div class="header-actions">
+    <div class="language-switch" role="group" aria-label="Taal kiezen" data-i18n-aria-label="language.label">
+        <button type="button" data-language="nl" aria-pressed="true">NL</button>
+        <button type="button" data-language="en" aria-pressed="false">EN</button>
+    </div>
+    <button class="cart-button" id="open-cart" type="button" aria-label="Open je bestelling" data-i18n-aria-label="nav.cartLabel">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 10.1a2 2 0 0 0 2 1.6h8.5a2 2 0 0 0 1.9-1.4L21 8H6M10 20a1 1 0 1 0 0-2 1 1 0 0 0 0 2Zm8 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z"/></svg>
+        <span data-i18n="nav.cart">Mijn bestelling</span>
+        <span class="cart-count" id="cart-count">0</span>
+    </button>
+    <button class="account-button" id="open-account" type="button" aria-label="Inloggen" data-i18n-aria-label="account.open">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg>
+        <span data-account-label data-i18n="account.login">Inloggen</span>
+    </button>
+    </div>
+</header>
+
+<main>
+    <section class="hero info-hero">
+        <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span><span data-i18n="about.eyebrow">Studentencafé · Café de Campus</span></p>
+        <h1><span data-i18n="about.titlePrefix">Een plek om</span> <em data-i18n="about.title">samen te komen</em></h1>
+        <p class="hero-description" data-i18n="about.description">Even ontspannen tussen de lessen door? Schuif aan voor een koffie, een fris drankje of iets lekkers.</p>
+        <div class="info-hero-actions">
+            <a class="info-hero-button" href="dranken.html"><span data-i18n="about.drinksLink">Bekijk de drankenkaart</span> <span aria-hidden="true">→</span></a>
+            <a class="info-hero-link" href="#openingsuren" data-i18n="about.hoursLink">Bekijk de openingsuren</a>
+            <a class="info-hero-link" href="#evenementen" data-i18n="about.eventsLink">Bekijk de agenda</a>
+        </div>
+    </section>
+
+    <section class="info-page-content" aria-label="Café-informatie" data-i18n-aria-label="about.sectionLabel">
+        <section class="welcome-panel" aria-labelledby="welcome-title">
+            <div class="welcome-copy">
+                <p class="eyebrow eyebrow-dark" data-i18n="about.welcomeEyebrow">Goed eten, lekker bijpraten</p>
+                <h2 id="welcome-title" data-i18n="about.welcomeTitle">Jouw pauzeplek op de campus</h2>
+                <p class="welcome-description" data-i18n="about.welcomeDescription">Café de Campus is er voor een rustige koffiepauze, een snelle snack of een gezellig moment met vrienden. Kom even op adem, ontmoet elkaar en kies iets lekkers van de kaart.</p>
+            </div>
+            <div class="welcome-highlight">
+                <span class="welcome-highlight-mark" aria-hidden="true">✦</span>
+                <p><strong data-i18n="about.highlight">Klein moment, fijne pauze.</strong></p>
+                <span data-i18n="about.highlightDescription">Een warm welkom, iets lekkers en tijd voor elkaar.</span>
+            </div>
+        </section>
+
+        <section class="hours-section" id="openingsuren" aria-labelledby="hours-title">
+            <div class="hours-heading">
+                <div>
+                    <p class="eyebrow eyebrow-dark" data-i18n="about.planEyebrow">Plan je bezoek</p>
+                    <h2 id="hours-title" data-i18n="about.hoursTitle">Wanneer zijn we open?</h2>
+                    <p class="hours-intro" data-i18n="about.hoursIntro">Je bent welkom tijdens de onderstaande uren.</p>
+                </div>
+            </div>
+
+            <div class="hours-table-wrap">
+                <table class="hours-table">
+                    <caption data-i18n="about.hoursCaption">Openingsuren van Café de Campus</caption>
+                    <thead>
+                    <tr>
+                        <th scope="col" data-i18n="about.day">Dag</th>
+                        <th scope="col" data-i18n="about.openingHours">Openingsuren</th>
+                        <th scope="col" data-i18n="about.status">Status</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr><th scope="row" data-i18n="day.monday">Maandag</th><td><span class="hours-time">09:00 <span>–</span> 17:00</span></td><td><span class="hours-status is-open"><span aria-hidden="true"></span><span data-i18n="about.open">Open</span></span></td></tr>
+                    <tr><th scope="row" data-i18n="day.tuesday">Dinsdag</th><td><span class="hours-time">09:00 <span>–</span> 17:00</span></td><td><span class="hours-status is-open"><span aria-hidden="true"></span><span data-i18n="about.open">Open</span></span></td></tr>
+                    <tr><th scope="row" data-i18n="day.wednesday">Woensdag</th><td><span class="hours-time">09:00 <span>–</span> 17:00</span></td><td><span class="hours-status is-open"><span aria-hidden="true"></span><span data-i18n="about.open">Open</span></span></td></tr>
+                    <tr><th scope="row" data-i18n="day.thursday">Donderdag</th><td><span class="hours-time">09:00 <span>–</span> 17:00</span></td><td><span class="hours-status is-open"><span aria-hidden="true"></span><span data-i18n="about.open">Open</span></span></td></tr>
+                    <tr><th scope="row" data-i18n="day.friday">Vrijdag</th><td><span class="hours-time">09:00 <span>–</span> 17:00</span></td><td><span class="hours-status is-open"><span aria-hidden="true"></span><span data-i18n="about.open">Open</span></span></td></tr>
+                    <tr><th scope="row" data-i18n="day.saturday">Zaterdag</th><td><span class="hours-time">12:00 <span>–</span> 17:00</span></td><td><span class="hours-status is-open"><span aria-hidden="true"></span><span data-i18n="about.open">Open</span></span></td></tr>
+                    <tr class="hours-closed-row"><th scope="row" data-i18n="day.sunday">Zondag</th><td><span class="hours-time" data-i18n="about.closed">Gesloten</span></td><td><span class="hours-status is-closed"><span aria-hidden="true"></span><span data-i18n="about.closed">Gesloten</span></span></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="events-section" id="evenementen" aria-labelledby="events-title">
+            <div class="events-heading">
+                <div>
+                    <p class="eyebrow eyebrow-dark" data-i18n="events.eyebrow">Binnenkort in het café</p>
+                    <h2 id="events-title" data-i18n="events.title">Agenda</h2>
+                    <p class="events-intro" data-i18n="events.intro">Zet alvast een gezellige avond in je agenda.</p>
+                </div>
+                <span class="events-heading-mark" aria-hidden="true">✦</span>
+            </div>
+            <div class="event-list" id="event-list" aria-live="polite"></div>
+        </section>
+
+        <section class="gallery-section" aria-labelledby="gallery-title">
+            <div class="gallery-heading">
+                <div>
+                    <p class="eyebrow eyebrow-dark" data-i18n="gallery.eyebrow">Samen op de campus</p>
+                    <h2 id="gallery-title" data-i18n="gallery.title">Sfeer in het café</h2>
+                </div>
+                <p data-i18n="gallery.intro">Goede gesprekken, mooie momenten en fijne herinneringen.</p>
+            </div>
+            <div class="gallery-grid">
+                <button class="gallery-image gallery-image-tall" type="button" data-gallery-image="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" data-gallery-alt="Vrienden praten samen aan een tafel in een warm café" data-i18n-gallery-alt="gallery.altTable">
+                    <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Vrienden praten samen aan een tafel in een warm café" loading="lazy">
+                    <span data-i18n="gallery.captionTable">Samen aan tafel</span>
+                </button>
+                <button class="gallery-image" type="button" data-gallery-image="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" data-gallery-alt="Live muziek en warme sfeerverlichting tijdens een avond uit" data-i18n-gallery-alt="gallery.altMusic">
+                    <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Live muziek en warme sfeerverlichting tijdens een avond uit" loading="lazy">
+                    <span data-i18n="gallery.captionMusic">Muziek en sfeer</span>
+                </button>
+                <button class="gallery-image" type="button" data-gallery-image="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" data-gallery-alt="Gezelschap komt samen voor een feestelijke avond" data-i18n-gallery-alt="gallery.altGathering">
+                    <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Gezelschap komt samen voor een feestelijke avond" loading="lazy">
+                    <span data-i18n="gallery.captionGathering">Samen vieren</span>
+                </button>
+                <button class="gallery-image gallery-image-wide" type="button" data-gallery-image="https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" data-gallery-alt="Een lange tafel vol mensen die samen eten en bijpraten" data-i18n-gallery-alt="gallery.altFriends">
+                    <img src="https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" alt="Een lange tafel vol mensen die samen eten en bijpraten" loading="lazy">
+                    <span data-i18n="gallery.captionFriends">Goede vrienden, goede avond</span>
+                </button>
+            </div>
+        </section>
+
+        <section class="visit-section" aria-labelledby="visit-title">
+            <div class="visit-section-heading">
+                <p class="eyebrow eyebrow-dark" data-i18n="about.goodToKnow">Goed om te weten</p>
+                <h2 id="visit-title" data-i18n="about.visitTitle">Alles voor je bezoek</h2>
+                <p data-i18n="about.visitIntro">Zo vind je snel wat je zoekt en weet je wat je van deze website mag verwachten.</p>
+            </div>
+            <div class="visit-grid">
+                <article class="visit-card">
+                    <span class="info-icon" aria-hidden="true">☕</span>
+                    <h3 data-i18n="about.drinksCardTitle">Voor elk pauzemoment</h3>
+                    <p data-i18n="about.drinksCardDescription">Bekijk warme dranken, frisdranken en bier op de drankkaart. Zin in een kleine snack? Je vindt ook chips en chocoladesnacks op de snackkaart.</p>
+                    <a class="info-link" href="dranken.html"><span data-i18n="about.drinksCardLink">Ontdek de drankkaart</span> <span aria-hidden="true">→</span></a>
+                </article>
+                <article class="visit-card">
+                    <span class="info-icon" aria-hidden="true">＋</span>
+                    <h3 data-i18n="about.cartCardTitle">Eén handige winkelwagen</h3>
+                    <p data-i18n="about.cartCardDescription">Voeg je favoriete drankjes en snacks samen toe. Je keuze en het totaalbedrag blijven bewaard wanneer je tussen de menu’s wisselt.</p>
+                    <a class="info-link" href="snacks.html"><span data-i18n="about.snacksCardLink">Bekijk de snackkaart</span> <span aria-hidden="true">→</span></a>
+                </article>
+                <article class="visit-card">
+                    <span class="info-icon" aria-hidden="true">✦</span>
+                    <h3 data-i18n="about.productsCardTitle">Producten &amp; allergenen</h3>
+                    <p data-i18n="about.productsCardDescription">Vraag het cafépersoneel gerust naar ingrediënten en allergenen. We helpen je graag verder.</p>
+                </article>
+                <article class="visit-card wifi-card">
+                    <span class="info-icon" aria-hidden="true">⌁</span>
+                    <h3 data-i18n="about.wifiTitle">Gratis wifi</h3>
+                    <p data-i18n="about.wifiDescription">Blijf verbonden tijdens je bezoek. Vraag ons gerust om hulp bij het verbinden.</p>
+                    <div class="wifi-code-wrap">
+                        <svg class="wifi-code" viewBox="0 0 21 21" role="img" aria-label="Wifi-code" data-i18n-aria-label="about.wifiAria">
+                            <rect width="21" height="21" fill="#fff"/>
+                            <path fill="#0b172a" d="M1 1h7v7H1zm1 1v5h5V2zm1 1h3v3H3zM13 1h7v7h-7zm1 1v5h5V2zm1 1h3v3h-3zM1 13h7v7H1zm1 1v5h5v-5zm1 1h3v3H3zM10 1h1v2h-1zm-1 3h2v1H9zm2 2h2v1h-2zm-2 2h1v2H9zm3 0h1v2h-1zm2 0h1v1h-1zm-5 3h2v1H9zm3 0h1v2h-1zm3 0h2v1h-2zm3 0h2v2h-2zm-8 2h2v2h-2zm3 0h1v1h-1zm2 1h2v1h-2zm-6 2h1v2h-1zm3 0h2v1h-2zm4 0h1v2h-1zm2 0h1v1h-1zm-8 2h2v1h-2zm3 0h1v2h-1z"/>
+                        </svg>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+    </section>
+</main>
+
+<footer class="site-footer">
+    <a class="brand footer-brand" href="index.html"><img class="brand-logo" src="logo-studentencafe-uil.png" alt="Goudkleurig uilenlogo van De Gouden Uil" data-i18n-alt="brand.logoAlt"></a>
+    <p data-i18n="footer">Studentencafé · Bestellen &amp; ontmoeten</p>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<dialog class="cart-dialog" id="cart-dialog" aria-labelledby="cart-title">
+    <form method="dialog" class="dialog-close-form"><button class="icon-close" aria-label="Sluiten" data-i18n-aria-label="cart.close" value="cancel">×</button></form>
+    <p class="eyebrow eyebrow-dark" data-i18n="cart.selection">Jouw selectie</p>
+    <h2 id="cart-title" data-i18n="cart.title">Mijn bestelling</h2>
+    <div class="cart-items" id="cart-items"></div>
+    <div class="cart-total"><span data-i18n="cart.total">Totaal</span><strong id="cart-total">€0,00</strong></div>
+    <button class="primary-button" id="confirm-order" type="button"><span data-i18n="cart.confirm">Bestelling bevestigen</span> <span aria-hidden="true">→</span></button>
+    <button class="text-button" id="continue-shopping" type="button" data-i18n="cart.continue">Verder rondkijken</button>
+</dialog>
+
+<dialog class="account-dialog" id="account-dialog" aria-labelledby="account-title">
+    <form method="dialog" class="dialog-close-form"><button class="icon-close" aria-label="Sluiten" data-i18n-aria-label="cart.close" value="cancel">×</button></form>
+    <p class="eyebrow eyebrow-dark" data-i18n="account.eyebrow">Jouw account</p>
+    <h2 id="account-title" data-i18n="account.title">Account &amp; instellingen</h2>
+    <div class="account-tabs" role="tablist" aria-label="Accountmenu" data-i18n-aria-label="account.tabsLabel">
+        <button class="account-tab active" id="account-tab-login" type="button" role="tab" aria-selected="true" aria-controls="account-panel-login" data-account-tab="login" data-i18n="account.login">Inloggen</button>
+        <button class="account-tab" id="account-tab-settings" type="button" role="tab" aria-selected="false" aria-controls="account-panel-settings" data-account-tab="settings" data-i18n="account.settings">Instellingen</button>
+    </div>
+    <section class="account-panel" id="account-panel-login" role="tabpanel" aria-labelledby="account-tab-login">
+        <form id="account-login-form">
+            <label class="quantity-label" for="account-email" data-i18n="account.email">E-mailadres</label>
+            <input class="account-input" id="account-email" name="email" type="email" autocomplete="email" required>
+            <label class="quantity-label" for="account-password" data-i18n="account.password">Wachtwoord</label>
+            <input class="account-input" id="account-password" name="password" type="password" autocomplete="current-password" required>
+            <button class="primary-button account-submit" type="submit" data-i18n="account.submit">Inloggen</button>
+        </form>
+        <div class="account-profile" id="account-profile" hidden>
+            <p class="account-status" id="account-status"></p>
+            <button class="text-button" id="account-logout" type="button" data-i18n="account.logout">Uitloggen</button>
+        </div>
+    </section>
+    <section class="account-panel" id="account-panel-settings" role="tabpanel" aria-labelledby="account-tab-settings" hidden>
+        <div class="setting-row">
+            <label for="setting-contrast" data-i18n="settings.contrast">Kleurweergave</label>
+            <select class="quantity-select" id="setting-contrast" data-setting="contrast">
+                <option value="standard" data-i18n="settings.standard">Nachtblauw</option>
+                <option value="high" data-i18n="settings.highContrast">Hoog contrast</option>
+            </select>
+        </div>
+        <label class="setting-toggle">
+            <span data-i18n="settings.largeText">Grotere tekst</span>
+            <input type="checkbox" data-setting="largeText">
+        </label>
+        <label class="setting-toggle">
+            <span data-i18n="settings.reduceMotion">Minder animaties</span>
+            <input type="checkbox" data-setting="reduceMotion">
+        </label>
+        <div class="setting-row">
+            <span data-i18n="settings.language">Taal</span>
+            <div class="language-switch" role="group" aria-label="Taal kiezen" data-i18n-aria-label="language.label">
+                <button type="button" data-language="nl" aria-pressed="true">NL</button>
+                <button type="button" data-language="en" aria-pressed="false">EN</button>
+            </div>
+        </div>
+    </section>
+</dialog>
+
+<dialog class="gallery-dialog" id="gallery-dialog" aria-label="Sfeerbeeld" data-i18n-aria-label="gallery.dialogLabel">
+    <form method="dialog" class="dialog-close-form"><button class="icon-close" aria-label="Sluiten" data-i18n-aria-label="cart.close" value="cancel">×</button></form>
+    <img id="gallery-dialog-image" src="" alt="">
+</dialog>
+</body>
+</html>
