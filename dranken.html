@@ -11,6 +11,7 @@
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
     <script src="i18n.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
     <script src="account.js" defer></script>
     <script src="cart.js" defer></script>
     <script src="script.js" defer></script>
@@ -23,23 +24,32 @@
     </a>
     <nav class="site-nav" aria-label="Hoofdnavigatie" data-i18n-aria-label="nav.main">
         <a href="index.html" data-i18n="nav.about">Over ons</a>
+        <a href="index.html#agenda" data-i18n="nav.agenda">Agenda</a>
         <a class="active" href="dranken.html" aria-current="page" data-i18n="nav.drinks">Dranken</a>
         <a href="snacks.html" data-i18n="nav.snacks">Snacks</a>
     </nav>
     <div class="header-actions">
-    <div class="language-switch" role="group" aria-label="Taal kiezen" data-i18n-aria-label="language.label">
-        <button type="button" data-language="nl" aria-pressed="true">NL</button>
-        <button type="button" data-language="en" aria-pressed="false">EN</button>
-    </div>
     <button class="cart-button" id="open-cart" type="button" aria-label="Open je bestelling" data-i18n-aria-label="nav.cartLabel">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 10.1a2 2 0 0 0 2 1.6h8.5a2 2 0 0 0 1.9-1.4L21 8H6M10 20a1 1 0 1 0 0-2 1 1 0 0 0 0 2Zm8 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z"/></svg>
         <span data-i18n="nav.cart">Mijn bestelling</span>
         <span class="cart-count" id="cart-count">0</span>
     </button>
-    <button class="account-button" id="open-account" type="button" aria-label="Inloggen" data-i18n-aria-label="account.open">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg>
-        <span data-account-label data-i18n="account.login">Inloggen</span>
-    </button>
+    <div class="account-menu-wrap">
+        <button class="account-button" id="open-account" type="button" aria-label="Accountmenu openen" aria-haspopup="menu" aria-expanded="false" aria-controls="account-dropdown" data-i18n-aria-label="account.open">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg>
+            <span data-account-label data-i18n="account.login">Inloggen</span><span class="account-menu-chevron" aria-hidden="true">⌄</span>
+        </button>
+        <div class="account-dropdown" id="account-dropdown" role="menu" aria-label="Accountmenu" data-i18n-aria-label="account.menuLabel" hidden>
+            <button type="button" role="menuitem" data-account-open="login" data-account-signed-out data-i18n="account.login">Inloggen</button>
+            <button type="button" role="menuitem" data-account-open="signup" data-account-signed-out data-i18n="account.signup">Account maken</button>
+            <button type="button" role="menuitem" data-account-open="profile" data-account-signed-in><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg><span data-i18n="account.profile">Profiel / Mijn account</span></button>
+            <button type="button" role="menuitem" data-account-open="settings" data-account-signed-in><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.7 1l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.7-1l-1.7.7-1.4-2.4 1.4-1.1a7 7 0 0 1 0-2l-1.4-1.1 1.4-2.4 1.7.7a8 8 0 0 1 1.7-1l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.7 1l1.7-.7 1.4 2.4-1.4 1.1a7 7 0 0 1 0 1.9Z"/></svg><span data-i18n="account.settings">Instellingen</span></button>
+            <button type="button" role="menuitem" data-account-open="theme" data-account-signed-in><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18h1.2a2 2 0 0 0 1.4-3.4 1.5 1.5 0 0 1 1.1-2.6H18a3 3 0 0 0 3-3c0-5-4-9-9-9Z"/><path d="M7.5 10h.01M10 7.5h.01M14 7.5h.01M16.5 10h.01"/></svg><span data-i18n="account.theme">Thema / weergave</span></button>
+            <button type="button" role="menuitem" data-account-open="wifi" data-account-signed-in><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8.8a15 15 0 0 1 20 0M5.5 12.4a9.8 9.8 0 0 1 13 0M9 16a4.5 4.5 0 0 1 6 0M12 20h.01"/></svg><span data-i18n="wifi.title">Wi-Fi QR-code</span></button>
+            <a class="account-dropdown-admin" href="index.html" role="menuitem" data-admin-open data-i18n="admin.open">Adminbeheer</a>
+            <button class="account-dropdown-logout" id="account-logout" type="button" role="menuitem" data-account-signed-in data-i18n="account.logout" hidden>Uitloggen</button>
+        </div>
+        </div>
     </div>
 </header>
 
@@ -102,8 +112,13 @@
 </main>
 
 <footer class="site-footer">
-    <a class="brand footer-brand" href="#"><img class="brand-logo" src="logo-studentencafe-uil.png" alt="Goudkleurig uilenlogo van De Gouden Uil" data-i18n-alt="brand.logoAlt"></a>
+    <a class="brand footer-brand" href="index.html"><img class="brand-logo" src="logo-studentencafe-uil.png" alt="Goudkleurig uilenlogo van De Gouden Uil" data-i18n-alt="brand.logoAlt"></a>
     <p data-i18n="footer">Studentencafé · Bestellen &amp; ontmoeten</p>
+    <nav class="footer-socials" aria-label="Sociale media" data-i18n-aria-label="footer.socialLabel">
+        <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" data-i18n="footer.instagram">Instagram</a>
+        <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" data-i18n="footer.facebook">Facebook</a>
+    </nav>
+    <small class="footer-copyright">© <span data-current-year></span> De Gouden Uil</small>
 </footer>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -113,6 +128,13 @@
     <p class="eyebrow eyebrow-dark" data-i18n="order.goodChoice">Een goede keuze</p>
     <h2 id="order-title" data-i18n="order.drinkTitle">Bestel je drankje</h2>
     <p class="dialog-product" id="dialog-product"></p>
+    <div class="cream-option-row" id="cream-option-row" hidden>
+        <label class="quantity-label" for="cream-select" data-i18n="order.creamLabel">Slagroom</label>
+        <select class="quantity-select" id="cream-select">
+            <option value="without" data-i18n="order.withoutCream">Zonder slagroom</option>
+            <option value="with" data-i18n="order.withCream">Met slagroom</option>
+        </select>
+    </div>
     <label class="quantity-label" for="quantity-select" data-i18n="order.quantity">Hoeveel wil je er bestellen?</label>
     <select id="quantity-select" class="quantity-select"></select>
     <p class="quantity-hint" id="quantity-hint">Gewoon bestellen voor 1 drankje.</p>
@@ -126,16 +148,29 @@
     <div class="cart-items" id="cart-items"></div>
     <div class="cart-total"><span data-i18n="cart.total">Totaal</span><strong id="cart-total">€0,00</strong></div>
     <button class="primary-button" id="confirm-order" type="button"><span data-i18n="cart.confirm">Bestelling bevestigen</span> <span aria-hidden="true">→</span></button>
+    <button class="text-button" id="show-open-bill" type="button" hidden></button>
     <button class="text-button" id="continue-shopping" type="button" data-i18n="cart.continue">Verder rondkijken</button>
+</dialog>
+
+<dialog class="cart-dialog bill-dialog" id="bill-dialog" aria-labelledby="bill-title">
+    <form method="dialog" class="dialog-close-form"><button class="icon-close" aria-label="Sluiten" data-i18n-aria-label="cart.close" value="cancel">×</button></form>
+    <p class="eyebrow eyebrow-dark" data-i18n="bill.eyebrow">Jouw open rekening</p>
+    <h2 id="bill-title" data-i18n="bill.title">Rekeningoverzicht</h2>
+    <p class="bill-meta" id="bill-meta"></p>
+    <div class="bill-items" id="bill-items"></div>
+    <div class="cart-total"><span data-i18n="cart.total">Totaal</span><strong id="bill-total"></strong></div>
+    <p class="account-note bill-note" data-i18n="bill.paymentNote">Betaal de rekening aan het einde van de avond aan de bar. De knop registreert alleen lokaal dat je hebt afgerekend; er wordt geen betaling verwerkt.</p>
+    <button class="primary-button" id="mark-bill-paid" type="button" data-i18n="bill.markPaid">Markeer als betaald</button>
+    <button class="text-button" id="close-bill" type="button" data-i18n="cart.continue">Verder rondkijken</button>
 </dialog>
 
 <dialog class="account-dialog" id="account-dialog" aria-labelledby="account-title">
     <form method="dialog" class="dialog-close-form"><button class="icon-close" aria-label="Sluiten" data-i18n-aria-label="cart.close" value="cancel">×</button></form>
     <p class="eyebrow eyebrow-dark" data-i18n="account.eyebrow">Jouw account</p>
-    <h2 id="account-title" data-i18n="account.title">Account &amp; instellingen</h2>
+    <h2 id="account-title" data-i18n="account.title">Welkom</h2>
     <div class="account-tabs" role="tablist" aria-label="Accountmenu" data-i18n-aria-label="account.tabsLabel">
-        <button class="account-tab active" id="account-tab-login" type="button" role="tab" aria-selected="true" aria-controls="account-panel-login" data-account-tab="login" data-i18n="account.login">Inloggen</button>
-        <button class="account-tab" id="account-tab-settings" type="button" role="tab" aria-selected="false" aria-controls="account-panel-settings" data-account-tab="settings" data-i18n="account.settings">Instellingen</button>
+        <button class="account-tab active" id="account-tab-login" type="button" role="tab" aria-selected="true" aria-controls="account-panel-login" data-account-tab="login" data-account-signed-out data-i18n="account.login">Inloggen</button>
+        <button class="account-tab" id="account-tab-signup" type="button" role="tab" aria-selected="false" aria-controls="account-panel-signup" data-account-tab="signup" data-account-signed-out data-i18n="account.signup">Account maken</button>
     </div>
     <section class="account-panel" id="account-panel-login" role="tabpanel" aria-labelledby="account-tab-login">
         <form id="account-login-form">
@@ -147,19 +182,66 @@
         </form>
         <div class="account-profile" id="account-profile" hidden>
             <p class="account-status" id="account-status"></p>
-            <button class="text-button" id="account-logout" type="button" data-i18n="account.logout">Uitloggen</button>
         </div>
     </section>
+    <section class="account-panel" id="account-panel-signup" role="tabpanel" aria-labelledby="account-tab-signup" hidden>
+        <form id="account-signup-form">
+            <label class="quantity-label" for="account-signup-email" data-i18n="account.email">E-mailadres</label>
+            <input class="account-input" id="account-signup-email" name="email" type="email" autocomplete="email" required>
+            <label class="quantity-label" for="account-signup-password" data-i18n="account.password">Wachtwoord</label>
+            <input class="account-input" id="account-signup-password" name="password" type="password" autocomplete="new-password" minlength="8" required>
+            <label class="quantity-label" for="account-signup-confirm" data-i18n="account.confirmPassword">Herhaal wachtwoord</label>
+            <input class="account-input" id="account-signup-confirm" name="confirmPassword" type="password" autocomplete="new-password" minlength="8" required>
+            <p class="account-note" data-i18n="account.localOnly">Dit is een demo-account dat alleen in deze browser werkt. Gebruik geen wachtwoord dat je elders gebruikt.</p>
+            <button class="primary-button account-submit" type="submit" data-i18n="account.create">Account maken</button>
+        </form>
+    </section>
+    <section class="account-panel" id="account-panel-profile" role="tabpanel" aria-labelledby="account-tab-profile" hidden>
+        <form id="profile-form">
+            <div class="profile-photo-row">
+                <img id="profile-photo-preview" class="profile-photo-preview" alt="" hidden>
+                <div class="profile-photo-placeholder" id="profile-photo-placeholder" aria-hidden="true">✦</div>
+                <div class="profile-photo-fields">
+                    <label class="quantity-label" for="profile-photo" data-i18n="profile.photo">Profielfoto</label>
+                    <input class="account-input" id="profile-photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp,image/gif">
+                </div>
+            </div>
+            <label class="quantity-label" for="profile-first-name" data-i18n="profile.firstName">Voornaam</label>
+            <input class="account-input" id="profile-first-name" name="firstName" maxlength="40" autocomplete="given-name">
+            <label class="quantity-label" for="profile-last-name" data-i18n="profile.lastName">Achternaam</label>
+            <input class="account-input" id="profile-last-name" name="lastName" maxlength="60" autocomplete="family-name">
+            <label class="quantity-label" for="profile-username" data-i18n="profile.username">Gebruikersnaam</label>
+            <input class="account-input" id="profile-username" name="username" maxlength="30" autocomplete="nickname">
+            <label class="quantity-label" for="profile-email" data-i18n="account.email">E-mailadres</label>
+            <input class="account-input" id="profile-email" type="email" readonly>
+            <p class="account-note profile-verification" id="profile-email-verification" data-i18n="profile.emailUnverified">E-mailadres niet geverifieerd (lokale demo).</p>
+            <label class="quantity-label" for="profile-phone" data-i18n="profile.phone">Telefoonnummer</label>
+            <input class="account-input" id="profile-phone" name="phone" type="tel" autocomplete="tel">
+            <label class="quantity-label" for="profile-bio" data-i18n="profile.bio">Bio</label>
+            <textarea class="account-input profile-bio" id="profile-bio" name="bio" maxlength="500" rows="4"></textarea>
+            <label class="setting-toggle"><span data-i18n="profile.public">Profiel openbaar tonen</span><input type="checkbox" id="profile-public" data-profile-public></label>
+            <button class="primary-button account-submit" type="submit" data-i18n="profile.save">Profiel bewaren</button>
+        </form>
+        <section class="profile-public-preview" id="profile-public-preview" aria-live="polite">
+            <h3 data-i18n="profile.previewTitle">Publieke weergave</h3><img id="profile-preview-photo" class="profile-preview-photo" alt="" hidden>
+            <p id="profile-preview-name"></p><p id="profile-preview-bio"></p>
+        </section>
+    </section>
     <section class="account-panel" id="account-panel-settings" role="tabpanel" aria-labelledby="account-tab-settings" hidden>
-        <div class="setting-row">
-            <label for="setting-contrast" data-i18n="settings.contrast">Kleurweergave</label>
-            <select class="quantity-select" id="setting-contrast" data-setting="contrast">
-                <option value="standard" data-i18n="settings.standard">Nachtblauw</option>
-                <option value="high" data-i18n="settings.highContrast">Hoog contrast</option>
-            </select>
-        </div>
-        <label class="setting-toggle"><span data-i18n="settings.largeText">Grotere tekst</span><input type="checkbox" data-setting="largeText"></label>
-        <label class="setting-toggle"><span data-i18n="settings.reduceMotion">Minder animaties</span><input type="checkbox" data-setting="reduceMotion"></label>
+        <h3 class="settings-section-title" data-i18n="settings.security">Beveiliging &amp; inloggen</h3>
+        <form id="password-change-form" class="password-change-form">
+            <h3 data-i18n="settings.changePassword">Wachtwoord wijzigen</h3>
+            <label class="quantity-label" for="current-password" data-i18n="settings.currentPassword">Huidig wachtwoord</label>
+            <input class="account-input" id="current-password" name="currentPassword" type="password" autocomplete="current-password" required>
+            <label class="quantity-label" for="new-password" data-i18n="settings.newPassword">Nieuw wachtwoord</label>
+            <input class="account-input" id="new-password" name="newPassword" type="password" autocomplete="new-password" minlength="8" required>
+            <label class="quantity-label" for="confirm-new-password" data-i18n="account.confirmPassword">Herhaal wachtwoord</label>
+            <input class="account-input" id="confirm-new-password" name="confirmPassword" type="password" autocomplete="new-password" minlength="8" required>
+            <button class="text-button" type="submit" data-i18n="settings.savePassword">Wachtwoord bewaren</button>
+        </form>
+        <p class="account-note" id="account-settings-login-note" data-i18n="settings.signInToChangePassword" hidden>Log in om je wachtwoord te wijzigen.</p>
+        <div class="setting-row setting-row-note"><span data-i18n="settings.twoFactor">Tweestapsverificatie (2FA)</span><span class="setting-unavailable" data-i18n="settings.twoFactorUnavailable">Niet beschikbaar in deze lokale demo</span></div>
+        <p class="account-note" data-i18n="settings.twoFactorNote">Echte 2FA vereist serververificatie en kan niet veilig in deze browserdemo worden ingesteld.</p>
         <div class="setting-row">
             <span data-i18n="settings.language">Taal</span>
             <div class="language-switch" role="group" aria-label="Taal kiezen" data-i18n-aria-label="language.label">
@@ -167,6 +249,81 @@
                 <button type="button" data-language="en" aria-pressed="false">EN</button>
             </div>
         </div>
+        <div class="setting-row">
+            <label for="setting-timezone" data-i18n="settings.timezone">Tijdzone</label>
+            <select class="quantity-select" id="setting-timezone" data-setting="timezone">
+                <option value="Europe/Brussels">Europe/Brussels</option><option value="Europe/Amsterdam">Europe/Amsterdam</option>
+                <option value="Europe/London">Europe/London</option><option value="America/New_York">America/New_York</option>
+                <option value="Asia/Tokyo">Asia/Tokyo</option>
+            </select>
+        </div>
+        <label class="setting-toggle"><span data-i18n="settings.notifications">Meldingen inschakelen</span><input type="checkbox" data-setting="notifications"></label>
+        <h3 class="settings-section-title" data-i18n="settings.privacyData">Privacy &amp; gegevens</h3>
+        <div class="setting-row">
+            <label for="setting-privacy" data-i18n="settings.privacy">Privacy</label>
+            <select class="quantity-select" id="setting-privacy" data-setting="profileVisibility">
+                <option value="private" data-i18n="settings.private">Privé</option><option value="public" data-i18n="settings.public">Profiel openbaar</option>
+            </select>
+        </div>
+        <p class="account-note" data-i18n="settings.localNotifications">Meldingen worden alleen als voorkeur bewaard; er worden geen e-mails verstuurd.</p>
+        <div class="account-management-actions">
+            <button class="text-button" id="account-switch" type="button" data-i18n="account.switch">Wissel van account</button>
+            <button class="text-button account-delete-button" id="account-delete" type="button" data-i18n="account.delete">Account verwijderen</button>
+        </div>
+    </section>
+    <section class="account-panel" id="account-panel-theme" role="tabpanel" aria-labelledby="account-tab-theme" hidden>
+        <div class="setting-row">
+            <label for="setting-theme" data-i18n="theme.mode">Thema</label>
+            <select class="quantity-select" id="setting-theme" data-setting="theme">
+                <option value="dark" data-i18n="theme.dark">Donker</option><option value="light" data-i18n="theme.light">Licht</option>
+            </select>
+        </div>
+        <div class="setting-row">
+            <label for="setting-contrast" data-i18n="settings.contrast">Kleurweergave</label>
+            <select class="quantity-select" id="setting-contrast" data-setting="contrast">
+                <option value="standard" data-i18n="settings.standard">Nachtblauw</option><option value="high" data-i18n="settings.highContrast">Hoog contrast</option>
+                <option value="warm" data-i18n="settings.warm">Warm</option><option value="ocean" data-i18n="settings.ocean">Oceaan</option>
+            </select>
+        </div>
+        <div class="setting-row">
+            <label for="setting-text-size" data-i18n="settings.textSize">Tekstgrootte</label>
+            <select class="quantity-select" id="setting-text-size" data-setting="textSize">
+                <option value="small" data-i18n="settings.textSmall">Klein</option><option value="normal" data-i18n="settings.textNormal">Standaard</option>
+                <option value="large" data-i18n="settings.textLarge">Groot</option>
+            </select>
+        </div>
+        <label class="setting-toggle"><span data-i18n="theme.animations">Pagina-animaties</span><input type="checkbox" data-setting="animations"></label>
+        <div class="setting-row">
+            <label for="setting-density" data-i18n="theme.density">Dichtheid</label>
+            <select class="quantity-select" id="setting-density" data-setting="density">
+                <option value="comfortable" data-i18n="theme.spacious">Ruim</option><option value="compact" data-i18n="theme.compact">Compact</option>
+            </select>
+        </div>
+        <div class="setting-row">
+            <label for="setting-start-page" data-i18n="theme.startPage">Startpagina na inloggen</label>
+            <select class="quantity-select" id="setting-start-page" data-setting="startPage">
+                <option value="index.html" data-i18n="nav.about">Over ons</option><option value="dranken.html" data-i18n="nav.drinks">Dranken</option><option value="snacks.html" data-i18n="nav.snacks">Snacks</option>
+            </select>
+        </div>
+        <button class="text-button settings-reset" id="settings-reset" type="button" data-i18n="settings.reset">Instellingen herstellen</button>
+    </section>
+    <section class="account-panel" id="account-panel-wifi" hidden>
+        <p class="account-note" data-i18n="wifi.instructions">Vul de gegevens van het gastnetwerk in om lokaal een scanbare Wi-Fi QR-code te maken. De gegevens worden niet bewaard of verstuurd.</p>
+        <form id="wifi-qr-form">
+            <label class="quantity-label" for="wifi-ssid" data-i18n="wifi.networkName">Netwerknaam (SSID)</label>
+            <input class="account-input" id="wifi-ssid" name="ssid" maxlength="32" autocomplete="off" required>
+            <label class="quantity-label" for="wifi-security" data-i18n="wifi.security">Beveiliging</label>
+            <select class="quantity-select" id="wifi-security" name="security">
+                <option value="WPA" data-i18n="wifi.wpa">WPA / WPA2</option>
+                <option value="WEP" data-i18n="wifi.wep">WEP</option>
+                <option value="nopass" data-i18n="wifi.open">Open netwerk</option>
+            </select>
+            <label class="quantity-label" for="wifi-password" data-i18n="wifi.password">Wi-Fi-wachtwoord</label>
+            <input class="account-input" id="wifi-password" name="password" type="password" autocomplete="new-password">
+            <button class="primary-button account-submit" type="submit" data-i18n="wifi.generate">QR-code maken</button>
+        </form>
+        <p class="account-note" id="wifi-qr-status" role="status" aria-live="polite"></p>
+        <div class="wifi-qr-output" id="wifi-qr-output" role="img" aria-label="Wi-Fi QR-code" data-i18n-aria-label="wifi.qrAlt"></div>
     </section>
 </dialog>
 </body>

@@ -2,7 +2,7 @@ const drinkItems = [
     { id: "koffie", name: "Koffie", category: "warm", categoryLabel: "Warm", volume: "12 cl", price: 2.20, available: true, popularity: 12, description: "Een volle, aromatische koffie. Een fijne klassieker voor elk moment.", image: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=800&q=80", alt: "Vers ingeschonken koffie op tafel" },
     { id: "cappuccino", name: "Cappuccino", category: "warm", categoryLabel: "Warm", volume: "15 cl", price: 2.80, available: true, popularity: 11, description: "Espresso met zacht, romig melkschuim. Een heerlijke koffiepauze.", image: "https://images.unsplash.com/photo-1570968915860-54d5c301fa9f?auto=format&fit=crop&w=800&q=80", alt: "Cappuccino met melkschuim" },
     { id: "thee", name: "Thee", category: "warm", categoryLabel: "Warm", volume: "20 cl", price: 2.10, available: true, popularity: 8, description: "Een verwarmend kopje thee, ideaal om even rustig van te genieten.", image: "https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=800&q=80", alt: "Warme thee in een theekop" },
-    { id: "warme-chocolademelk", name: "Warme chocolademelk", category: "warm", categoryLabel: "Warm", volume: "20 cl", price: 2.90, available: false, popularity: 9, description: "Rijke chocoladesmaak in een heerlijk warme, zachte drank.", image: "https://images.unsplash.com/photo-1517578239113-b03992dcdd25?auto=format&fit=crop&w=800&q=80", alt: "Warme chocoladedrank" },
+    { id: "warme-chocolademelk", name: "Warme chocolademelk", category: "warm", categoryLabel: "Warm", volume: "20 cl", price: 2.90, available: true, popularity: 9, description: "Rijke chocoladesmaak in een heerlijk warme, zachte drank.", image: "https://images.unsplash.com/photo-1517578239113-b03992dcdd25?auto=format&fit=crop&w=800&q=80", alt: "Warme chocoladedrank" },
     { id: "espresso", name: "Espresso", category: "warm", categoryLabel: "Warm", volume: "5 cl", price: 2.10, available: true, popularity: 8, description: "Een klein kopje krachtige koffie met een volle, aromatische smaak.", image: "https://images.unsplash.com/photo-1559496417-e7f25cb247f3?auto=format&fit=crop&w=800&q=80", alt: "Klein glas krachtige zwarte koffie" },
     { id: "latte-macchiato", name: "Latte macchiato", category: "warm", categoryLabel: "Warm", volume: "20 cl", price: 3.20, available: true, popularity: 7, description: "Zachte espresso met warme melk en een luchtige schuimlaag.", image: "https://images.unsplash.com/photo-1570968915860-54d5c301fa9f?auto=format&fit=crop&w=800&q=80", alt: "Latte macchiato met melkschuim" },
     { id: "cola", name: "Cola", category: "fris", categoryLabel: "Fris", volume: "33 cl", price: 2.50, available: true, popularity: 10, description: "Verfrissend, bruisend en lekker koud geserveerd.", image: "https://images.unsplash.com/photo-1554866585-cd94860890b7?auto=format&fit=crop&w=800&q=80", alt: "Koud glas cola met ijs" },
@@ -44,8 +44,38 @@ const quantitySelect = document.querySelector("#quantity-select");
 const quantityHint = document.querySelector("#quantity-hint");
 let activeFilter = "all";
 let selectedDrink = null;
+let orderScrollY = 0;
+const availabilityKey = "studentencafe-product-availability";
+const creamOptionRow = document.querySelector("#cream-option-row");
+const creamSelect = document.querySelector("#cream-select");
 
 const formatPrice = (price) => new Intl.NumberFormat(i18n.locale(), { style: "currency", currency: "EUR" }).format(price);
+
+function showAvailabilityError() {
+    const toast = document.querySelector("#toast");
+    if (!toast) return;
+    toast.textContent = i18n.t("admin.productsStorageError");
+    toast.classList.add("visible");
+    window.setTimeout(() => toast.classList.remove("visible"), 3000);
+}
+
+function applyAvailabilityOverrides() {
+    try {
+        const saved = window.localStorage.getItem(availabilityKey);
+        if (!saved) return;
+        const overrides = JSON.parse(saved);
+        if (!overrides || Array.isArray(overrides) || typeof overrides !== "object"
+            || Object.values(overrides).some((available) => typeof available !== "boolean")) {
+            throw new Error("De productbeschikbaarheid heeft een ongeldig formaat.");
+        }
+        drinks.forEach((drink) => {
+            if (Object.hasOwn(overrides, drink.id)) drink.available = overrides[drink.id];
+        });
+    } catch (error) {
+        console.error("De productbeschikbaarheid kon niet worden gelezen.", error);
+        showAvailabilityError();
+    }
+}
 
 function renderDrinks() {
     const locale = i18n.locale();
@@ -93,7 +123,11 @@ function updateOrderDialog() {
     const singular = i18n.t(`menu.${menuConfig.cartLabel === "Drank" ? "drink" : "snack"}`);
     const plural = i18n.t(`menu.${menuConfig.cartLabel === "Drank" ? "drinkPlural" : "snackPlural"}`);
     const quantity = Math.max(1, Number(quantitySelect.value) || 1);
-    document.querySelector("#dialog-product").textContent = `${i18n.productText(selectedDrink, "name")} · ${formatPrice(selectedDrink.price)} per ${singular}`;
+    const cream = selectedDrink.id === "warme-chocolademelk";
+    creamOptionRow.hidden = !cream;
+    if (!cream) creamSelect.value = "without";
+    const creamLabel = cream && creamSelect.value === "with" ? ` · ${i18n.t("order.withCream")}` : "";
+    document.querySelector("#dialog-product").textContent = `${i18n.productText(selectedDrink, "name")}${creamLabel} · ${formatPrice(selectedDrink.price)} per ${singular}`;
     quantitySelect.innerHTML = Array.from({ length: 12 }, (_, index) => {
         const quantity = index + 1;
         const label = quantity === 1
@@ -109,6 +143,8 @@ function updateOrderDialog() {
 
 function openOrderDialog(drink) {
     selectedDrink = drink;
+    orderScrollY = window.scrollY;
+    if (drink.id === "warme-chocolademelk") creamSelect.value = "without";
     updateOrderDialog();
     orderDialog.showModal();
 }
@@ -147,8 +183,26 @@ quantitySelect.addEventListener("change", () => {
 document.querySelector("#add-to-cart").addEventListener("click", () => {
     if (!selectedDrink || !selectedDrink.available) return;
     const quantity = Number(quantitySelect.value);
-    cafeCart.add(selectedDrink, quantity, menuConfig.cartLabel);
+    const variant = selectedDrink.id === "warme-chocolademelk" ? creamSelect.value : "";
+    cafeCart.add(selectedDrink, quantity, menuConfig.cartLabel, { variantKey: variant ? "cream" : "", variant });
     orderDialog.close();
+});
+
+creamSelect.addEventListener("change", updateOrderDialog);
+orderDialog.addEventListener("close", () => window.scrollTo(0, orderScrollY));
+window.addEventListener("storage", (event) => {
+    if (event.key !== availabilityKey) return;
+    drinks.forEach((drink) => { drink.available = drink.id === "warme-chocolademelk" || drink.available; });
+    applyAvailabilityOverrides();
+    renderDrinks();
+});
+window.addEventListener("menuavailabilitychange", () => {
+    drinks.forEach((drink) => {
+        const defaults = drink.id === "fruitsap-sinaas" ? false : true;
+        drink.available = defaults;
+    });
+    applyAvailabilityOverrides();
+    renderDrinks();
 });
 
 document.querySelectorAll('[data-count]').forEach((count) => {
@@ -164,4 +218,5 @@ window.addEventListener("languagechange", () => {
     renderDrinks();
     if (orderDialog.open) updateOrderDialog();
 });
+applyAvailabilityOverrides();
 renderDrinks();
