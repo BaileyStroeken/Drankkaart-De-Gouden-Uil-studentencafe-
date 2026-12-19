@@ -252,7 +252,7 @@ button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible
 .visit-section-heading { margin-bottom: 21px; }
 .visit-section-heading h2 { font-size: clamp(27px, 3vw, 34px); }
 .visit-section-heading > p:last-child { margin: 8px 0 0; color: #bac3d0; font-size: 12px; line-height: 1.7; }
-.visit-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.visit-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .visit-card { min-height: 270px; padding: 22px 20px 24px 0; display: flex; flex-direction: column; align-items: flex-start; }
 .visit-card + .visit-card { padding-left: 24px; border-left: 1px solid var(--line); }
 .info-icon { width: 36px; height: 36px; margin-bottom: 20px; display: grid; place-items: center; border: 1px solid #c5a85f; border-radius: 50%; color: var(--gold-light); font-family: var(--display); font-size: 19px; }
@@ -262,9 +262,6 @@ button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible
 .info-link { margin-top: 20px; display: inline-flex; align-items: center; gap: 9px; color: var(--gold-light); font-size: 11px; font-weight: 700; }
 .info-link:hover { color: var(--gold); }
 .visit-card .info-link { margin-top: auto; padding-top: 17px; }
-.wifi-card > p { margin-bottom: 12px; }
-.wifi-code-wrap { display: flex; flex-direction: column; align-items: center; gap: 7px; align-self: stretch; margin-top: auto; }
-.wifi-code { width: 78px; height: 78px; padding: 5px; border: 1px solid #d3ad6055; border-radius: 4px; background: #fff; image-rendering: pixelated; }
 .site-footer { min-height: 76px; padding: 12px max(6vw, calc((100vw - 1200px) / 2)); display: flex; align-items: center; justify-content: space-between; border-top: 1px solid #ffffff16; color: #fff; background: var(--navy); }
 .footer-brand .brand-logo { width: 48px; height: 48px; }
 .site-footer p { margin: 0; color: #aeb8c5; font-size: 10px; }
@@ -597,6 +594,7 @@ html[data-density="compact"] .visit-card { min-height: 220px; }
     .wifi-qr-output { min-height: 0; margin-top: 14px; display: flex; justify-content: center; }
     .wifi-qr-output:empty { display: none; }
     .wifi-qr-output img, .wifi-qr-output canvas { width: 220px; height: 220px; padding: 8px; border: 1px solid var(--line); border-radius: 5px; background: #fff; image-rendering: pixelated; }
+    #wifi-qr-status:empty { display: none; }
     .footer-socials { display: flex; align-items: center; gap: 14px; }
     .footer-socials a { color: var(--gold-light); font-size: 10px; text-decoration: none; }
     .footer-socials a:hover { color: var(--gold); text-decoration: underline; }

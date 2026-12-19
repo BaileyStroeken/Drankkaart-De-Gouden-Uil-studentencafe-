@@ -5,7 +5,8 @@
     const accountDropdown = document.querySelector("#account-dropdown");
     const accountForm = document.querySelector("#account-login-form");
     const signupForm = document.querySelector("#account-signup-form");
-    const wifiQrForm = document.querySelector("#wifi-qr-form");
+    const wifiQrOutput = document.querySelector("#wifi-qr-output");
+    const wifiQrStatus = document.querySelector("#wifi-qr-status");
     const profileForm = document.querySelector("#profile-form");
     const passwordForm = document.querySelector("#password-change-form");
     const accountProfile = document.querySelector("#account-profile");
@@ -378,46 +379,30 @@
     applySettings(settings);
     updateAccount(account);
 
-    wifiQrForm.addEventListener("submit", (event) => {
-        event.preventDefault();
-        const formData = new FormData(wifiQrForm);
-        const ssid = String(formData.get("ssid")).trim();
-        const security = String(formData.get("security"));
-        const password = String(formData.get("password"));
-        const status = document.querySelector("#wifi-qr-status");
-        const output = document.querySelector("#wifi-qr-output");
-        output.replaceChildren();
-        if (security !== "nopass" && !password) {
-            status.textContent = i18n.t("wifi.passwordRequired");
-            return;
-        }
-        if (!window.QRCode) {
-            status.textContent = i18n.t("wifi.generatorUnavailable");
-            return;
-        }
-        const escapeWifiValue = (value) => value.replace(/([\\;,:"])/g, "\\$1");
-        const payload = `WIFI:T:${security};S:${escapeWifiValue(ssid)};P:${security === "nopass" ? "" : escapeWifiValue(password)};;`;
+    const setWifiQrStatus = (key) => {
+        wifiQrStatus.dataset.i18n = key;
+        wifiQrStatus.textContent = i18n.t(key);
+    };
+
+    if (!window.QRCode) {
+        setWifiQrStatus("wifi.generatorUnavailable");
+    } else {
         try {
-            new window.QRCode(output, {
-                text: payload,
+            new window.QRCode(wifiQrOutput, {
+                text: "WIFI:T:WPA;S:GoudenUil-DEMO;P:DEMO-ONLY;;",
                 width: 220,
                 height: 220,
                 colorDark: "#0b172a",
                 colorLight: "#ffffff",
                 correctLevel: window.QRCode.CorrectLevel.M
             });
-            status.textContent = i18n.t("wifi.generated");
+            setWifiQrStatus("wifi.generated");
         } catch (error) {
-            console.error("De Wi-Fi QR-code kon niet worden gemaakt.", error);
-            output.replaceChildren();
-            status.textContent = i18n.t("wifi.generateError");
+            console.error("De demo Wi-Fi QR-code kon niet worden gemaakt.", error);
+            wifiQrOutput.replaceChildren();
+            setWifiQrStatus("wifi.generateError");
         }
-    });
-    accountDialogs.wifi.addEventListener("close", () => {
-        wifiQrForm.reset();
-        document.querySelector("#wifi-qr-output").replaceChildren();
-        document.querySelector("#wifi-qr-status").textContent = "";
-    });
+    }
 
     accountMenuButton.addEventListener("click", () => {
         const isOpen = !accountDropdown.hidden;

@@ -306,22 +306,9 @@
         <button class="text-button settings-reset" id="settings-reset" type="button" data-i18n="settings.reset">Instellingen herstellen</button>
     </section>
     <section class="account-panel" id="account-panel-wifi" hidden>
-        <p class="account-note" data-i18n="wifi.instructions">Vul de gegevens van het gastnetwerk in om lokaal een scanbare Wi-Fi QR-code te maken. De gegevens worden niet bewaard of verstuurd.</p>
-        <form id="wifi-qr-form">
-            <label class="quantity-label" for="wifi-ssid" data-i18n="wifi.networkName">Netwerknaam (SSID)</label>
-            <input class="account-input" id="wifi-ssid" name="ssid" maxlength="32" autocomplete="off" required>
-            <label class="quantity-label" for="wifi-security" data-i18n="wifi.security">Beveiliging</label>
-            <select class="quantity-select" id="wifi-security" name="security">
-                <option value="WPA" data-i18n="wifi.wpa">WPA / WPA2</option>
-                <option value="WEP" data-i18n="wifi.wep">WEP</option>
-                <option value="nopass" data-i18n="wifi.open">Open netwerk</option>
-            </select>
-            <label class="quantity-label" for="wifi-password" data-i18n="wifi.password">Wi-Fi-wachtwoord</label>
-            <input class="account-input" id="wifi-password" name="password" type="password" autocomplete="new-password">
-            <button class="primary-button account-submit" type="submit" data-i18n="wifi.generate">QR-code maken</button>
-        </form>
+        <p class="account-note" data-i18n="wifi.demoDescription">Dit is een scanbare demo-QR-code met nepgegevens. Hij verbindt niet met het echte wifi-netwerk.</p>
         <p class="account-note" id="wifi-qr-status" role="status" aria-live="polite"></p>
-        <div class="wifi-qr-output" id="wifi-qr-output" role="img" aria-label="Wi-Fi QR-code" data-i18n-aria-label="wifi.qrAlt"></div>
+        <div class="wifi-qr-output" id="wifi-qr-output" role="img" aria-label="Scanbare demo Wi-Fi QR-code" data-i18n-aria-label="wifi.qrAlt"></div>
     </section>
 </dialog>
 </body>
